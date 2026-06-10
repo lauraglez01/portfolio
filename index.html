@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laura González | Junior Full-Stack Developer & Designer</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display (Serif Elegante) & Inter (Sans-Serif Limpia) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+        emailjs.init('em0mpvALxZuYB90oM');
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cocoa: {
+                            50: '#FDFBF9',   // Crema suave de fondo
+                            100: '#F5EBE6',  // Café con leche claro
+                            200: '#E8D4CB',  // Tono arcilla suave
+                            300: '#CBB2A6',  // Marrón medio suave
+                            700: '#5C443C',  // Marrón café de acento
+                            800: '#3E2A24',  // Marrón oscuro
+                            900: '#231512'   // Chocolate profundo oscuro
+                        },
+                        rosewood: {
+                            50: '#FAF2F3',   // Rosa pastel ultra claro
+                            100: '#F4E1E3',  // Rosa pastel
+                            300: '#E1B3B7',  // Rosa dusty intermedio
+                            400: '#D29399',  // Rosa palo elegante
+                            500: '#BC737A',  // Rosa profundo
+                            600: '#9C535A',  // Frambuesa apagado
+                            700: '#7C3D43'   // Vino / Rosa oscuro
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth scroll and elegant selection color */
+        ::selection {
+            background-color: #E1B3B7;
+            color: #231512;
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(225, 179, 183, 0.4);
+        }
+        /* Custom scrollbar matching aesthetic colors */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF9;
+        }
+        .dark ::-webkit-scrollbar-track {
+            background: #231512;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #BC737A;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9C535A;
+        }
+    </style>
+</head>
+<body class="bg-cocoa-50 text-cocoa-800 font-sans transition-colors duration-300 dark:bg-cocoa-900 dark:text-cocoa-100 selection:bg-rosewood-300">
+
+<script>
+    // Global Translation Data
+    const translations = {
+        es: {
+            navAbout: "Sobre Mí",
+            navExperience: "Experiencia",
+            navSkills: "Stack Técnico",
+            navPhilosophy: "Filosofía",
+            navContact: "Contacto",
+            // New AI Section translations
+            aiTitle: "Agente de IA Integrado",
+            aiSubtitle: "Conversa con mi gemelo digital o genera una propuesta a medida basada en las necesidades de tu empresa en tiempo real.",
+            aiTabChat: "Representante de IA",
+            aiTabPitch: "Creador de Pitch a Medida",
+            aiChatPlaceholder: "Pregúntale a mi agente de IA sobre mi experiencia o mi balance técnico...",
+            aiChatSend: "Consultar",
+            aiPitchLabel: "Pega la descripción de la vacante o el problema tecnológico de tu empresa:",
+            aiPitchPlaceholder: "Buscamos un perfil con Angular y Java para liderar migraciones... / Queremos automatizar flujos operativos corporativos...",
+            aiPitchBtn: "Generar Propuesta Personalizada",
+            aiPitchLoading: "Analizando perfil y redactando propuesta con Gemini...",
+            aiChatWelcome: "¡Hola! Soy la IA de representación de Laura. Pregúntame sobre su experiencia en el proyecto de ACCIONA, su dominio de Power Platform, su nivel C1 de inglés o cómo combina código de alta ingeniería con la suite de Adobe.",
+            heroTitle: "Hola, soy Laura González.<br><span class='font-serif italic text-rosewood-500 dark:text-rosewood-300'>Desarrollo y diseño.</span>",
+            heroSubtitle: "Soy ingeniera de software con perfil que fusiona la robustez del desarrollo web corporativo con la sensibilidad estética del ecosistema creativo.",
+            heroCTA: "Explorar Portfolio",
+            heroContact: "Contactar",
+            aboutTitle: "La Intersección del Código y la Estética",
+            aboutText1: "Soy desarrolladora web con un enfoque polifacético. He consolidado mi experiencia liderando arquitecturas front y back-end críticas. Mi trayectoria en consultoría internacional me ha enseñado que el software exitoso requiere tanto rigidez en el rendimiento como fluidez en la experiencia del usuario.",
+            aboutText2: "Aporto una perspectiva única: controlo stacks corporativos pesados como Java, PHP y Angular, pero también diseño de manera impecable y automatizo flujos empresariales con Microsoft Power Platform. Es la simbiosis perfecta de un perfil resolutivo.",
+            langTitle: "Competencias Idiomáticas",
+            langEn: "Inglés • Profesional C1",
+            langEnDesc: "Doble certificación C1 (Cambridge & EOI). Perfectamente capacitada para liderar de manera síncrona proyectos y documentar arquitecturas globales sin fronteras.",
+            langDe: "Alemán • Iniciación Activa",
+            langDeDesc: "En constante aprendizaje técnico y conversacional. ¡Comprometida con la expansión hacia mercados de habla germana!",
+            expTitle: "Trayectoria de Impacto",
+            expSubtitle: "Experiencia de ingeniería de software en entornos de alta exigencia.",
+            jobTitle: "Junior Web Developer / Consultora",
+            jobCompany: "Capgemini — Proyecto ACCIONA",
+            jobPeriod: "Marzo 2025 — Presente",
+            jobTask1: "Gestión y desarrollo evolutivo de la plataforma corporativa global para ACCIONA, optimizando su arquitectura en tiempo de producción crítico.",
+            jobTask2: "Colaboración directa con clientes e ingenieros internacionales, integrando estándares ágiles y garantizando máxima estabilidad.",
+            jobTask3: "Automatización de flujos operativos y optimización de herramientas empresariales utilizando Microsoft Power Platform.",
+            jobTask4: "Documentación detallada de procesos y funcionalidades del proyecto.",
+            skillsTitle: "Ecosistema Tecnológico",
+            skillsSubtitle: "Un stack equilibrado entre la ingeniería clásica, el diseño interactivo y soluciones cloud corporativas.",
+            skillsTabAll: "Todo",
+            skillsTabCore: "Código Core",
+            skillsTabLow: "Low-Code",
+            skillsTabDesign: "Creatividad & UI/UX",
+            softTitle: "Habilidades Profesionales",
+            soft1Title: "Creatividad Estratégica",
+            soft1Desc: "Gracias a mi dominio de Adobe Creative Suite, no solo desarrollo el software; tiendo un puente directo y empático entre el diseño conceptual y el código final.",
+            soft2Title: "Proactividad e Impacto",
+            soft2Desc: "Mi experiencia en entornos de consultoría internacional me permite tomar decisiones de arquitectura sólidas de forma autónoma con un enfoque ágil.",
+            soft3Title: "Espíritu de Equipo",
+            soft3Desc: "Creo en la comunicación asertiva, el feedback transparente y el aprendizaje colaborativo. Las grandes aplicaciones nacen de grandes equipos.",
+            contactTitle: "Creemos Algo Extraordinario",
+            contactSubtitle: "¿Quieres optimizar la arquitectura de tu plataforma, automatizar procesos empresariales o diseñar un producto digital premium?",
+            formName: "Nombre",
+            formEmail: "Correo Electrónico",
+            formMessage: "Mensaje",
+            formSubmit: "Enviar Mensaje",
+            copyToast: "¡Email copiado al portapapeles!",
+            formSuccess: "¡Gracias, Laura se pondrá en contacto contigo lo antes posible!"
+        },
+        en: {
+            navAbout: "About Me",
+            navExperience: "Experience",
+            navSkills: "Tech Stack",
+            navPhilosophy: "Philosophy",
+            navContact: "Contact",
+            // New AI Section translations
+            aiTitle: "Embedded AI Agent",
+            aiSubtitle: "Chat with my digital representative or instantly generate a tailored cover proposal based on your business needs.",
+            aiTabChat: "AI Representative",
+            aiTabPitch: "Custom Pitch Tailor",
+            aiChatPlaceholder: "Ask my AI agent about my experience or technical hybrid balance...",
+            aiChatSend: "Ask Agent",
+            aiPitchLabel: "Paste your job description or your company's current engineering challenge:",
+            aiPitchPlaceholder: "Looking for a developer to bridge design and code... / We need Angular architecture and Power Platform automated flows...",
+            aiPitchBtn: "Generate Tailored Proposal",
+            aiPitchLoading: "Analyzing credentials & writing custom pitch with Gemini...",
+            aiChatWelcome: "Hello! I am Laura's AI representative. Ask me about her work on the ACCIONA project, her high-end Angular architecture, her dual C1 English credentials, or her professional creative design stack.",
+            heroTitle: "Hi, I'm Laura González.<br><span class='font-serif italic text-rosewood-400 dark:text-rosewood-300'>I develop and design.</span>",
+            heroSubtitle: "I'm a Junior Web Developer merging the structural power of corporate engineering with aesthetic sensibility.",
+            heroCTA: "Explore Portfolio",
+            heroContact: "Get in Touch",
+            aboutTitle: "Where Code Meets Aesthetics",
+            aboutText1: "I am a multi-talented Web Developer. I have consolidated my expertise leading critical frontend and backend architectures. My journey in international consulting has taught me that stellar software requires both performance rigidity and smooth user experiences.",
+            aboutText2: "I bring a unique viewpoint: I master heavy-weight corporate stacks like Java, PHP, and Angular, while designing sleek assets and automating enterprise workflows with Microsoft Power Platform. The perfect synergy for complex engineering challenges.",
+            langTitle: "Language Proficiency",
+            langEn: "English • C1 Professional",
+            langEnDesc: "Dual C1 certifications (Cambridge & EOI). Fully equipped to lead cross-border syncs, collaborate, and write flawless technical documentation.",
+            langDe: "German • Active Learner",
+            langDeDesc: "Continuously training technical and conversational skills. Committed to expanding into German-speaking engineering markets!",
+            expTitle: "Proven Impact",
+            expSubtitle: "Software engineering experience inside demanding international ecosystems.",
+            jobTitle: "Junior Web Developer / Consultant",
+            jobCompany: "Capgemini — ACCIONA Project",
+            jobPeriod: "March 2025 — Present",
+            jobTask1: "Engineering and maintaining critical global modules for ACCIONA, optimizing production performance.",
+            jobTask2: "Direct collaboration with international clients and engineers, integrating agile standards and ensuring maximum stability.",
+            jobTask3: "Automating operational workflows and boosting in-house tools using Microsoft Power Platform.",
+            jobTask4: "Detailed documentation of project processes and functionalities.",
+            skillsTitle: "Tech Ecosystem",
+            skillsSubtitle: "A balanced toolkit between classical engineering, modern frontend interfaces, and enterprise solutions.",
+            skillsTabAll: "All",
+            skillsTabCore: "Core Development",
+            skillsTabLow: "Low-Code & Biz",
+            skillsTabDesign: "Creativity & UI/UX",
+            softTitle: "Professional Assets",
+            soft1Title: "Strategic Creativity",
+            soft1Desc: "With extensive mastery of Adobe Creative Suite, I don't just write code; I act as a flawless bridge between complex wireframes and pixel-perfect deployments.",
+            soft2Title: "Proactive Dynamics",
+            soft2Desc: "Honed inside leading global environments, I drive structural solutions autonomously with an agile and business-oriented mindset.",
+            soft3Title: "Team Collaboration",
+            soft3Desc: "I believe in assertive communication, transparent feedback, and continuous learning. Outstanding apps are built by collaborative minds.",
+            contactTitle: "Let's Shape the Future",
+            contactSubtitle: "Looking to scale your architecture, automate business logic, or launch a highly-aesthetic digital product?",
+            formName: "Name",
+            formEmail: "Email Address",
+            formMessage: "Message",
+            formSubmit: "Send Message",
+            copyToast: "Email copied to clipboard!",
+            formSuccess: "Thank you! Laura will contact you as soon as possible."
+        }
+    };
+
+    let currentLang = 'es';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.setAttribute('lang', lang);
+        
+        // Update elements with [data-t] attribute
+        const elements = document.querySelectorAll('[data-t]');
+        elements.forEach(el => {
+            const key = el.getAttribute('data-t');
+            if (translations[lang][key]) {
+                el.innerHTML = translations[lang][key];
+            }
+        });
+
+        // Update inputs with [data-t-placeholder]
+        const inputs = document.querySelectorAll('[data-t-placeholder]');
+        inputs.forEach(input => {
+            const key = input.getAttribute('data-t-placeholder');
+            if (translations[lang][key]) {
+                input.setAttribute('placeholder', translations[lang][key]);
+            }
+        });
+
+        // Toggle button states
+        const btnEs = document.getElementById('lang-btn-es');
+        const btnEn = document.getElementById('lang-btn-en');
+        if (lang === 'es') {
+            btnEs.classList.add('bg-rosewood-500', 'text-white');
+            btnEs.classList.remove('bg-transparent', 'text-cocoa-700', 'dark:text-cocoa-200');
+            btnEn.classList.remove('bg-rosewood-500', 'text-white');
+            btnEn.classList.add('bg-transparent', 'text-cocoa-700', 'dark:text-cocoa-200');
+        } else {
+            btnEn.classList.add('bg-rosewood-500', 'text-white');
+            btnEn.classList.remove('bg-transparent', 'text-cocoa-700', 'dark:text-cocoa-200');
+            btnEs.classList.remove('bg-rosewood-500', 'text-white');
+            btnEs.classList.add('bg-transparent', 'text-cocoa-700', 'dark:text-cocoa-200');
+        }
+    }
+
+    // Toggle Dark Mode
+    function toggleTheme() {
+        if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+        } else {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+        }
+    }
+
+    // Initialize theme based on preference
+    window.onload = function() {
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+        setLanguage('es'); // Default to Spanish as requested
+        
+        // Populate first dynamic chat message on load
+        resetAIChat();
+    }
+</script>
+
+<!-- Header and Navigation -->
+<header class="sticky top-0 z-50 backdrop-blur-md bg-cocoa-50/80 dark:bg-cocoa-900/80 border-b border-cocoa-200/40 dark:border-cocoa-800/40 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        <!-- Logo -->
+        <a href="#" class="flex items-center space-x-2">
+            <span class="font-serif text-2xl font-bold tracking-tight text-cocoa-800 dark:text-cocoa-100">
+                laura<span class="text-rosewood-500 font-normal">.</span>glez
+            </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-6 lg:space-x-8">
+            <a href="#about" class="text-sm font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500 dark:hover:text-rosewood-300 transition-colors" data-t="navAbout">Sobre Mí</a>
+            <a href="#experience" class="text-sm font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500 dark:hover:text-rosewood-300 transition-colors" data-t="navExperience">Experiencia</a>
+            <a href="#skills" class="text-sm font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500 dark:hover:text-rosewood-300 transition-colors" data-t="navSkills">Stack Técnico</a>
+            <a href="#philosophy" class="text-sm font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500 dark:hover:text-rosewood-300 transition-colors" data-t="navPhilosophy">Filosofía</a>
+            <a href="#contact" class="text-sm font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500 dark:hover:text-rosewood-300 transition-colors" data-t="navContact">Contacto</a>
+        </nav>
+
+        <!-- Utility Buttons (Theme, Lang, Mobil Menu) -->
+        <div class="flex items-center space-x-4">
+            <!-- Language Selector pill -->
+            <div class="inline-flex rounded-full bg-cocoa-200/50 dark:bg-cocoa-800/50 p-1">
+                <button id="lang-btn-es" onclick="setLanguage('es')" class="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200">ES</button>
+                <button id="lang-btn-en" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-semibold transition-all duration-200">EN</button>
+            </div>
+
+            <!-- Theme Toggle -->
+            <button onclick="toggleTheme()" class="p-2 rounded-full text-cocoa-700 dark:text-cocoa-300 hover:bg-cocoa-200/30 dark:hover:bg-cocoa-800/30 transition-colors focus:outline-none" aria-label="Toggle dark mode">
+                <i class="fa-solid fa-moon dark:hidden text-lg"></i>
+                <i class="fa-solid fa-sun hidden dark:block text-lg"></i>
+            </button>
+
+            <!-- Mobile Navigation Trigger -->
+            <button id="mobile-menu-btn" class="md:hidden p-2 text-cocoa-700 dark:text-cocoa-300 hover:bg-cocoa-200/30 dark:hover:bg-cocoa-800/30 rounded-full focus:outline-none">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cocoa-50 dark:bg-cocoa-900 border-t border-cocoa-200/30 dark:border-cocoa-800/30 py-4 px-6 space-y-3 shadow-lg transition-colors duration-300">
+        <a href="#about" class="block text-base font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500" onclick="toggleMobileMenu()" data-t="navAbout">Sobre Mí</a>
+        <a href="#experience" class="block text-base font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500" onclick="toggleMobileMenu()" data-t="navExperience">Experiencia</a>
+        <a href="#skills" class="block text-base font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500" onclick="toggleMobileMenu()" data-t="navSkills">Stack Técnico</a>
+        <a href="#philosophy" class="block text-base font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500" onclick="toggleMobileMenu()" data-t="navPhilosophy">Filosofía</a>
+        <a href="#contact" class="block text-base font-medium text-cocoa-700 dark:text-cocoa-300 hover:text-rosewood-500" onclick="toggleMobileMenu()" data-t="navContact">Contacto</a>
+    </div>
+</header>
+
+<script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    function toggleMobileMenu() {
+        mobileMenu.classList.toggle('hidden');
+    }
+    mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+</script>
+
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-16 lg:py-32 bg-gradient-to-b from-cocoa-100/30 to-cocoa-50 dark:from-cocoa-950 dark:to-cocoa-900 transition-colors duration-300">
+    <!-- Fluid aesthetic background blobs -->
+    <div class="absolute -top-32 -left-32 w-96 h-96 bg-rosewood-100/40 dark:bg-rosewood-900/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/2 right-0 w-[40rem] h-[40rem] bg-cocoa-200/30 dark:bg-cocoa-800/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <!-- Hero Text Content -->
+            <div class="lg:col-span-7 space-y-8 text-center lg:text-left">
+                <div class="inline-flex items-center space-x-2 bg-rosewood-100/60 dark:bg-rosewood-950/40 px-4 py-1.5 rounded-full border border-rosewood-200/30">
+                    <span class="w-2 h-2 rounded-full bg-rosewood-500 animate-pulse"></span>
+                    <span class="text-xs font-semibold text-rosewood-700 dark:text-rosewood-300 tracking-wider uppercase">Junior Web Developer</span>
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-cocoa-900 dark:text-cocoa-50 tracking-tight leading-[1.1]" data-t="heroTitle">
+                    Hola, soy Laura.<br><span class="font-serif italic text-rosewood-500 dark:text-rosewood-300">Desarrollo y diseño.</span>
+                </h1>
+
+                <p class="max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-cocoa-700 dark:text-cocoa-300 leading-relaxed" data-t="heroSubtitle">
+                    Soy ingeniera de software, con un perfil que fusiona la robustez del desarrollo web corporativo con la sensibilidad estética del ecosistema creativo.
+                </p>
+
+                <!-- Interactive Hero Call-to-actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#about" class="w-full sm:w-auto text-center px-8 py-4 bg-rosewood-600 hover:bg-rosewood-500 text-white font-semibold rounded-xl shadow-lg shadow-rosewood-600/20 hover:shadow-xl hover:shadow-rosewood-500/30 transform hover:-translate-y-0.5 transition-all duration-200" data-t="heroCTA">
+                        Explorar Portfolio
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto text-center px-8 py-4 bg-cocoa-200/50 hover:bg-cocoa-200 text-cocoa-800 dark:bg-cocoa-800 dark:hover:bg-cocoa-750 dark:text-cocoa-100 font-semibold rounded-xl border border-cocoa-300/30 transition-all duration-200" data-t="heroContact">
+                        Contactar
+                    </a>
+                </div>
+            </div>
+
+            <!-- Hero Aesthetic Visual Column -->
+            <div class="lg:col-span-5 flex justify-center items-center">
+                <div class="relative w-72 h-72 sm:w-80 sm:h-80 lg:w-[350px] lg:h-[350px]">
+                    <!-- Outer Decorative Frame (Brown Accent) -->
+                    <div class="absolute inset-0 rounded-3xl border-2 border-cocoa-700/10 dark:border-cocoa-300/10 rotate-6 transform transition-all duration-500 hover:rotate-2"></div>
+                    <!-- Pink Accent Frame -->
+                    <div class="absolute inset-2 rounded-3xl bg-rosewood-100 dark:bg-rosewood-950/40 -rotate-3 transform transition-all duration-500 hover:rotate-0"></div>
+                    <!-- Central Portrait Canvas -->
+                    <div class="absolute inset-4 rounded-2xl bg-gradient-to-tr from-cocoa-800 to-rosewood-600 dark:from-cocoa-950 dark:to-rosewood-700 overflow-hidden flex flex-col justify-between p-6 shadow-2xl text-cocoa-50">
+                        <div class="flex justify-between items-start">
+                            <span class="font-serif italic text-3xl font-semibold opacity-30">L.G</span>
+                            <div class="flex space-x-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rosewood-300"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-cocoa-200"></span>
+                            </div>
+                        </div>
+                        
+                        <!-- Mini interactive terminal window styling inside the block -->
+                        <div class="bg-cocoa-900/80 backdrop-blur-sm rounded-lg p-4 font-mono text-[11px] leading-relaxed border border-cocoa-100/10 shadow-md">
+                            <div class="flex items-center space-x-2 pb-2 mb-2 border-b border-cocoa-100/10">
+                                <span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-yellow-400"></span>
+                                <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+                                <span class="opacity-40 text-[9px] pl-1">lauragonzalez.ts</span>
+                            </div>
+                            <p class="text-rosewood-300"><span class="text-cocoa-300">const</span> developer = {</p>
+                            <p class="pl-4">role: <span class="text-amber-200">"Junior Web Dev"</span>,</p>
+                            <p class="pl-4">core: [<span class="text-amber-200">"Angular"</span>, <span class="text-amber-200">"Java"</span>, <span class="text-amber-200">"TS"</span>],</p>
+                            <p class="pl-4">accent: <span class="text-amber-200">"Adobe CC & Design"</span>,</p>
+                            <p class="text-rosewood-300">};</p>
+                        </div>
+
+                        <div class="flex justify-between items-end">
+                            <span class="text-xs uppercase tracking-wider font-semibold opacity-65">Aesthetic Tech</span>
+                            <i class="fa-solid fa-laptop-code text-xl opacity-80 text-rosewood-300"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About & Languages Section -->
+<section id="about" class="py-24 bg-cocoa-50 dark:bg-cocoa-900 transition-colors duration-300 border-t border-cocoa-200/20 dark:border-cocoa-800/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+            
+            <!-- Bio Columns -->
+            <div class="lg:col-span-7 space-y-6">
+                <h2 class="text-3xl sm:text-4xl font-bold font-serif text-cocoa-900 dark:text-cocoa-50" data-t="aboutTitle">
+                    La Intersección del Código y la Estética
+                </h2>
+                <div class="h-1 w-20 bg-rosewood-500 rounded-full"></div>
+                
+                <p class="text-base sm:text-lg text-cocoa-700 dark:text-cocoa-300 leading-relaxed pt-2" data-t="aboutText1">
+                    Soy desarrolladora web con un enfoque polifacético. He consolidado mi experiencia liderando arquitecturas front y back-end críticas. Mi trayectoria en consultoría internacional me ha enseñado que el software exitoso requiere tanto rigidez en el rendimiento como fluidez en la experiencia del usuario.
+                </p>
+                
+                <p class="text-base text-cocoa-600 dark:text-cocoa-400 leading-relaxed" data-t="aboutText2">
+                    Aporto una perspectiva única: controlo stacks corporativos pesados como Java, PHP y Angular, pero también diseño de manera impecable y automatizo flujos empresariales con Microsoft Power Platform. Es la simbiosis perfecta de un perfil resolutivo.
+                </p>
+
+                <!-- Languages Showcase cards -->
+                <div class="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="p-5 rounded-2xl bg-cocoa-100/40 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 relative overflow-hidden group hover:shadow-md transition-all">
+                        <div class="absolute -right-6 -bottom-6 text-rosewood-200/20 dark:text-rosewood-800/10 text-7xl transition-transform group-hover:scale-110 duration-300">
+                            <i class="fa-solid fa-language"></i>
+                        </div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <span class="p-2.5 bg-rosewood-100 dark:bg-rosewood-950/50 rounded-xl text-rosewood-600 dark:text-rosewood-300">
+                                <i class="fa-solid fa-comments"></i>
+                            </span>
+                            <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100" data-t="langEn">Inglés • Profesional C1</h4>
+                        </div>
+                        <p class="text-xs text-cocoa-600 dark:text-cocoa-400 leading-relaxed" data-t="langEnDesc">
+                            Doble certificación C1 (Cambridge & EOI). Perfectamente capacitada para liderar de manera síncrona proyectos y documentar arquitecturas globales sin fronteras.
+                        </p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-cocoa-100/40 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 relative overflow-hidden group hover:shadow-md transition-all">
+                        <div class="absolute -right-6 -bottom-6 text-rosewood-200/20 dark:text-rosewood-800/10 text-7xl transition-transform group-hover:scale-110 duration-300">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <span class="p-2.5 bg-rosewood-100 dark:bg-rosewood-950/50 rounded-xl text-rosewood-600 dark:text-rosewood-300">
+                                <i class="fa-solid fa-book-open"></i>
+                            </span>
+                            <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100" data-t="langDe">Alemán • Iniciación Activa</h4>
+                        </div>
+                        <p class="text-xs text-cocoa-600 dark:text-cocoa-400 leading-relaxed" data-t="langDeDesc">
+                            En constante aprendizaje técnico y conversacional. ¡Comprometida con la expansión hacia mercados de habla germana!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Side Interactive Metric Visual -->
+            <div class="lg:col-span-5 bg-cocoa-100/30 dark:bg-cocoa-800/10 rounded-3xl p-8 border border-cocoa-200/30 dark:border-cocoa-700/30 space-y-6">
+                <h3 class="font-serif text-xl font-semibold text-cocoa-900 dark:text-cocoa-50">Laura's Balance</h3>
+                
+                <!-- Graphic Bars of dynamic balance -->
+                <div class="space-y-4">
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-cocoa-700 dark:text-cocoa-300">Frontend Precision (Angular, TS, JS)</span>
+                            <span class="text-rosewood-600 dark:text-rosewood-300">95%</span>
+                        </div>
+                        <div class="h-2 w-full bg-cocoa-200 dark:bg-cocoa-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-rosewood-500 rounded-full" style="width: 95%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-cocoa-700 dark:text-cocoa-300">Backend Logic (Java, PHP, Node)</span>
+                            <span class="text-rosewood-600 dark:text-rosewood-300">85%</span>
+                        </div>
+                        <div class="h-2 w-full bg-cocoa-200 dark:bg-cocoa-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-rosewood-400 rounded-full" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-cocoa-700 dark:text-cocoa-300">Low-Code & Process Automation (Power Platform)</span>
+                            <span class="text-rosewood-600 dark:text-rosewood-300">90%</span>
+                        </div>
+                        <div class="h-2 w-full bg-cocoa-200 dark:bg-cocoa-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-rosewood-500 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between text-xs font-semibold mb-1">
+                            <span class="text-cocoa-700 dark:text-cocoa-300">Visual Mastery (Adobe CC, Figma, Layouts)</span>
+                            <span class="text-rosewood-600 dark:text-rosewood-300">90%</span>
+                        </div>
+                        <div class="h-2 w-full bg-cocoa-200 dark:bg-cocoa-800 rounded-full overflow-hidden">
+                            <div class="h-full bg-rosewood-400 rounded-full" style="width: 90%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-cocoa-200/50 dark:border-cocoa-700/50 flex items-center justify-between text-xs text-cocoa-600 dark:text-cocoa-400">
+                    <span><i class="fa-solid fa-code mr-1.5"></i>Clean Architecture</span>
+                    <span><i class="fa-solid fa-palette mr-1.5"></i>Creative Soul</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Professional Experience Timeline Section -->
+<section id="experience" class="py-24 bg-cocoa-100/30 dark:bg-cocoa-950 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-bold font-serif text-cocoa-900 dark:text-cocoa-50" data-t="expTitle">
+                Trayectoria de Impacto
+            </h2>
+            <div class="h-1 w-20 bg-rosewood-500 mx-auto rounded-full"></div>
+            <p class="text-base text-cocoa-600 dark:text-cocoa-400" data-t="expSubtitle">
+                Experiencia de ingeniería de software en entornos de alta exigencia.
+            </p>
+        </div>
+
+        <!-- Timeline -->
+        <div class="max-w-4xl mx-auto">
+            <div class="relative border-l-2 border-rosewood-300 dark:border-rosewood-800/60 ml-4 md:ml-32">
+                <!-- Capgemini Card -->
+                <div class="mb-12 relative pl-8 md:pl-12">
+                    <!-- Bullet icon -->
+                    <span class="absolute -left-5 top-1 bg-rosewood-600 text-white p-1 rounded-full w-10 h-10 flex items-center justify-center border-4 border-cocoa-50 dark:border-cocoa-950 shadow-md">
+                        <i class="fa-solid fa-briefcase text-xs"></i>
+                    </span>
+
+                    <!-- Time metadata left-aligned on desktop -->
+                    <div class="hidden md:block absolute -left-36 top-2.5 w-28 text-right">
+                        <span class="text-sm font-bold text-rosewood-600 dark:text-rosewood-400" data-t="jobPeriod">Junio 2024 — Presente</span>
+                    </div>
+
+                    <!-- Inner Card -->
+                    <div class="bg-cocoa-50 dark:bg-cocoa-900 rounded-3xl p-6 sm:p-8 border border-cocoa-200/40 dark:border-cocoa-800/40 shadow-xl shadow-cocoa-200/10 hover:shadow-2xl transition-all">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
+                            <div>
+                                <span class="md:hidden text-xs font-bold text-rosewood-500 block mb-1" data-t="jobPeriod">Marzo 2025 — Presente</span>
+                                <h3 class="text-xl sm:text-2xl font-bold text-cocoa-900 dark:text-cocoa-50" data-t="jobTitle">Junior Web Developer / Consultora</h3>
+                                <p class="text-base font-semibold text-rosewood-500 dark:text-rosewood-300 flex items-center mt-0.5" data-t="jobCompany">
+                                    Capgemini — Proyecto ACCIONA
+                                </p>
+                            </div>
+                            <span class="self-start sm:self-center mt-2 sm:mt-0 inline-flex items-center px-3 py-1 bg-emerald-100 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-semibold rounded-full border border-emerald-200/20">
+                                Active Project
+                            </span>
+                        </div>
+
+                        <!-- Highlights list -->
+                        <ul class="space-y-3.5 text-sm sm:text-base text-cocoa-700 dark:text-cocoa-300">
+                            <li class="flex items-start">
+                                <span class="text-rosewood-500 mr-3 mt-1.5 text-xs"><i class="fa-solid fa-circle-check"></i></span>
+                                <span data-t="jobTask1">Gestión y desarrollo evolutivo de la plataforma corporativa global para ACCIONA, optimizando su arquitectura en tiempo de producción crítico.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-rosewood-500 mr-3 mt-1.5 text-xs"><i class="fa-solid fa-circle-check"></i></span>
+                                <span data-t="jobTask3">Automatización de flujos operativos y optimización de herramientas empresariales utilizando Microsoft Power Platform.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-rosewood-500 mr-3 mt-1.5 text-xs"><i class="fa-solid fa-circle-check"></i></span>
+                                <span data-t="jobTask4">Colaboración directa con clientes e ingenieros internacionales, integrando estándares ágiles y garantizando máxima estabilidad.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-rosewood-500 mr-3 mt-1.5 text-xs"><i class="fa-solid fa-circle-check"></i></span>
+                                <span data-t="jobTask2">Documentación detallada de procesos y funcionalidades del proyecto.</span>
+                            </li>
+                        </ul>
+
+                        <!-- Technology Pills Used in Project -->
+                        <div class="mt-6 pt-6 border-t border-cocoa-200/50 dark:border-cocoa-800/50 flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-rosewood-100/60 dark:bg-rosewood-950/40 text-rosewood-700 dark:text-rosewood-300 rounded-full text-xs font-semibold">Power Apps</span>
+                            <span class="px-3 py-1 bg-rosewood-100/60 dark:bg-rosewood-950/40 text-rosewood-700 dark:text-rosewood-300 rounded-full text-xs font-semibold">SharePoint</span>
+                            <span class="px-3 py-1 bg-rosewood-100/60 dark:bg-rosewood-950/40 text-rosewood-700 dark:text-rosewood-300 rounded-full text-xs font-semibold">Power BI</span>
+                            <span class="px-3 py-1 bg-rosewood-100/60 dark:bg-rosewood-950/40 text-rosewood-700 dark:text-rosewood-300 rounded-full text-xs font-semibold">Power Automate</span>
+                            <span class="px-3 py-1 bg-rosewood-100/60 dark:bg-rosewood-950/40 text-rosewood-700 dark:text-rosewood-300 rounded-full text-xs font-semibold">Runbooks</span>
+                            <span class="px-3 py-1 bg-rosewood-100/60 dark:bg-rosewood-950/40 text-rosewood-700 dark:text-rosewood-300 rounded-full text-xs font-semibold">Testing</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Interactive Skills Grid Section -->
+<section id="skills" class="py-24 bg-cocoa-50 dark:bg-cocoa-900 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-bold font-serif text-cocoa-900 dark:text-cocoa-50" data-t="skillsTitle">
+                Ecosistema Tecnológico
+            </h2>
+            <div class="h-1 w-20 bg-rosewood-500 mx-auto rounded-full"></div>
+            <p class="text-base text-cocoa-600 dark:text-cocoa-400" data-t="skillsSubtitle">
+                Un stack equilibrado entre la ingeniería clásica, el diseño interactivo y soluciones cloud corporativas.
+            </p>
+        </div>
+
+        <!-- Interactive Category Switcher -->
+        <div class="flex flex-wrap justify-center gap-2 mb-12">
+            <button onclick="filterSkills('all')" id="tab-all" class="skill-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-rosewood-600 text-white shadow-md shadow-rosewood-600/20" data-t="skillsTabAll">Todo</button>
+            <button onclick="filterSkills('core')" id="tab-core" class="skill-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cocoa-200/50 dark:bg-cocoa-800 text-cocoa-800 dark:text-cocoa-200" data-t="skillsTabCore">Código Core</button>
+            <button onclick="filterSkills('low')" id="tab-low" class="skill-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cocoa-200/50 dark:bg-cocoa-800 text-cocoa-800 dark:text-cocoa-200" data-t="skillsTabLow">Low-Code</button>
+            <button onclick="filterSkills('design')" id="tab-design" class="skill-tab px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-cocoa-200/50 dark:bg-cocoa-800 text-cocoa-800 dark:text-cocoa-200" data-t="skillsTabDesign">Creatividad & UI/UX</button>
+        </div>
+
+        <!-- Skills Grid Container -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+            <!-- Angular -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-brands fa-angular"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Angular</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Componentes & RxJS</p>
+            </div>
+
+            <!-- TypeScript -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-brands fa-js"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">TypeScript</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Estructura Estática</p>
+            </div>
+
+            <!-- Java -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-brands fa-java"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Java</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Backend & APIs</p>
+            </div>
+
+            <!-- PHP -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-brands fa-php"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">PHP</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Sistemas & CMS</p>
+            </div>
+
+            <!-- Node.js -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-brands fa-node-js"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Node.js</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">JS del Servidor</p>
+            </div>
+
+            <!-- Power Platform -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="low">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-solid fa-bolt"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Power Platform</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Automatización Enterprise</p>
+            </div>
+
+            <!-- Adobe Creative Suite -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="design">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-solid fa-palette"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Adobe Suite</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">PS, AI, PR & Layouts</p>
+            </div>
+
+            <!-- Ofimática Avanzada -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="low">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-solid fa-file-invoice"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Ofimática</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Microsoft Office Suite</p>
+            </div>
+
+            <!-- Docker -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-solid fa-server"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Containerización y Máquinas Virtuales</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Docker, VMWare y VirtualBox</p>
+            </div>
+
+            <!-- Máquinas Virtuales -->
+             <!--
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-solid fa-server"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Máquinas Virtuales</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">VirtualBox & Hyper-V</p>
+            </div>
+            -->
+
+            <!-- Documentación & Wiki -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="low">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-solid fa-book"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Documentación</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Wiki & Specs Técnicas</p>
+            </div>
+
+            <!-- Testing & QA -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-solid fa-flask-vial"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Testing & QA</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">Jasmine, Karma & Jest</p>
+            </div>
+
+            <!-- Git & Versionado -->
+            <div class="skill-card p-6 rounded-3xl bg-cocoa-100/30 dark:bg-cocoa-800/20 border border-cocoa-200/30 dark:border-cocoa-700/20 text-center flex flex-col items-center group transition-all duration-300" data-category="core">
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-4 group-hover:scale-110 duration-300">
+                    <i class="fa-brands fa-git-alt"></i>
+                </span>
+                <h4 class="font-bold text-cocoa-900 dark:text-cocoa-100">Git & Versionado</h4>
+                <p class="text-xs text-cocoa-500 dark:text-cocoa-400 mt-1">GitHub & Flujos Ágiles</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    function filterSkills(category) {
+        // Toggle Active styles on buttons
+        const tabs = document.querySelectorAll('.skill-tab');
+        tabs.forEach(tab => {
+            tab.classList.remove('bg-rosewood-600', 'text-white', 'shadow-md', 'shadow-rosewood-600/20');
+            tab.classList.add('bg-cocoa-200/50', 'dark:bg-cocoa-800', 'text-cocoa-800', 'dark:text-cocoa-200');
+        });
+
+        const activeTab = document.getElementById(`tab-${category}`);
+        if (activeTab) {
+            activeTab.classList.remove('bg-cocoa-200/50', 'dark:bg-cocoa-800', 'text-cocoa-800', 'dark:text-cocoa-200');
+            activeTab.classList.add('bg-rosewood-600', 'text-white', 'shadow-md', 'shadow-rosewood-600/20');
+        }
+
+        // Filter cards
+        const cards = document.querySelectorAll('.skill-card');
+        cards.forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1)';
+                card.style.display = 'flex';
+            } else {
+                card.style.opacity = '0';
+                card.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    card.style.display = 'none';
+                }, 150);
+            }
+        });
+    }
+</script>
+
+<!-- Philosophy & Soft Skills Section -->
+<section id="philosophy" class="py-24 bg-cocoa-100/30 dark:bg-cocoa-950 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <h2 class="text-3xl sm:text-4xl font-bold font-serif text-cocoa-900 dark:text-cocoa-50" data-t="softTitle">
+                Habilidades Profesionales
+            </h2>
+            <div class="h-1 w-20 bg-rosewood-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Skill Card 1 -->
+            <div class="bg-cocoa-50 dark:bg-cocoa-900 rounded-3xl p-8 border border-cocoa-200/30 dark:border-cocoa-800/40 shadow-lg relative group overflow-hidden">
+                <div class="absolute right-0 top-0 h-24 w-24 bg-rosewood-100/30 dark:bg-rosewood-900/10 rounded-bl-full pointer-events-none transition-transform group-hover:scale-125 duration-300"></div>
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-6">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </span>
+                <h3 class="text-xl font-bold text-cocoa-900 dark:text-cocoa-50 mb-3" data-t="soft1Title">Creatividad Estratégica</h3>
+                <p class="text-sm text-cocoa-700 dark:text-cocoa-300 leading-relaxed" data-t="soft1Desc">
+                    Gracias a mi dominio de Adobe Creative Suite, no solo desarrollo el software; tiendo un puente directo y empático entre el diseño conceptual y el código final.
+                </p>
+            </div>
+
+            <!-- Skill Card 2 -->
+            <div class="bg-cocoa-50 dark:bg-cocoa-900 rounded-3xl p-8 border border-cocoa-200/30 dark:border-cocoa-800/40 shadow-lg relative group overflow-hidden">
+                <div class="absolute right-0 top-0 h-24 w-24 bg-rosewood-100/30 dark:bg-rosewood-900/10 rounded-bl-full pointer-events-none transition-transform group-hover:scale-125 duration-300"></div>
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-6">
+                    <i class="fa-solid fa-rocket"></i>
+                </span>
+                <h3 class="text-xl font-bold text-cocoa-900 dark:text-cocoa-50 mb-3" data-t="soft2Title">Proactividad e Impacto</h3>
+                <p class="text-sm text-cocoa-700 dark:text-cocoa-300 leading-relaxed" data-t="soft2Desc">
+                    Mi experiencia en entornos de consultoría internacional me permite tomar decisiones de arquitectura sólidas de forma autónoma con un enfoque ágil.
+                </p>
+            </div>
+
+            <!-- Skill Card 3 -->
+            <div class="bg-cocoa-50 dark:bg-cocoa-900 rounded-3xl p-8 border border-cocoa-200/30 dark:border-cocoa-800/40 shadow-lg relative group overflow-hidden">
+                <div class="absolute right-0 top-0 h-24 w-24 bg-rosewood-100/30 dark:bg-rosewood-900/10 rounded-bl-full pointer-events-none transition-transform group-hover:scale-125 duration-300"></div>
+                <span class="w-12 h-12 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/50 text-rosewood-600 dark:text-rosewood-300 text-2xl rounded-2xl mb-6">
+                    <i class="fa-solid fa-users"></i>
+                </span>
+                <h3 class="text-xl font-bold text-cocoa-900 dark:text-cocoa-50 mb-3" data-t="soft3Title">Espíritu de Equipo</h3>
+                <p class="text-sm text-cocoa-700 dark:text-cocoa-300 leading-relaxed" data-t="soft3Desc">
+                    Creo en la comunicación asertiva, el feedback transparente y el aprendizaje colaborativo. Las grandes aplicaciones nacen de grandes equipos.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Contact & Interactive Form Section -->
+<section id="contact" class="py-24 bg-cocoa-50 dark:bg-cocoa-900 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto bg-gradient-to-tr from-cocoa-100 to-rosewood-50 dark:from-cocoa-950 dark:to-cocoa-900/50 rounded-3xl p-8 sm:p-12 border border-cocoa-200/40 dark:border-cocoa-850 shadow-2xl relative overflow-hidden">
+            <!-- Background lights -->
+            <div class="absolute -right-32 -bottom-32 w-80 h-80 bg-rosewood-300/30 dark:bg-rosewood-950/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 relative z-10 items-center">
+                <!-- Textual Side -->
+                <div class="lg:col-span-5 space-y-6">
+                    <h2 class="text-3xl sm:text-4xl font-bold font-serif text-cocoa-900 dark:text-cocoa-50" data-t="contactTitle">
+                        Creemos Algo Extraordinario
+                    </h2>
+                    <p class="text-sm sm:text-base text-cocoa-700 dark:text-cocoa-300 leading-relaxed" data-t="contactSubtitle">
+                        ¿Quieres optimizar la arquitectura de tu plataforma, automatizar procesos empresariales o diseñar un producto digital premium?
+                    </p>
+
+                    <!-- Fast Copy Mail Button (Premium Junior Developer Hack) -->
+                    <div class="pt-4">
+                        <button onclick="copyEmailToClipboard()" class="inline-flex items-center space-x-3 bg-cocoa-50 dark:bg-cocoa-900 border border-cocoa-200/50 dark:border-cocoa-800/50 px-5 py-3.5 rounded-2xl hover:bg-rosewood-100/50 dark:hover:bg-rosewood-950/20 hover:border-rosewood-300 transition-all duration-300 text-left">
+                            <span class="p-2 bg-rosewood-100 dark:bg-rosewood-950/40 rounded-lg text-rosewood-600 dark:text-rosewood-300">
+                                <i class="fa-solid fa-copy"></i>
+                            </span>
+                            <div>
+                                <span class="text-xs text-cocoa-500 block uppercase tracking-wider">Email Direct</span>
+                                <span class="text-sm font-semibold text-cocoa-800 dark:text-cocoa-200">lauragonzalezrojas2001@gmail.com</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Social Network Pills -->
+                    <div class="flex items-center space-x-4 pt-2">
+                        <a href="https://www.linkedin.com/in/laura-gonz%C3%A1lez-72b23431a/" class="w-10 h-10 flex items-center justify-center bg-cocoa-50 dark:bg-cocoa-900 rounded-xl hover:bg-rosewood-500 hover:text-white border border-cocoa-200/50 dark:border-cocoa-800/50 transition-all" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com/lauraglez01" class="w-10 h-10 flex items-center justify-center bg-cocoa-50 dark:bg-cocoa-900 rounded-xl hover:bg-rosewood-500 hover:text-white border border-cocoa-200/50 dark:border-cocoa-800/50 transition-all" aria-label="GitHub">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Form Side -->
+                <div class="lg:col-span-7 bg-cocoa-50 dark:bg-cocoa-900/90 rounded-3xl p-6 sm:p-8 border border-cocoa-200/30 dark:border-cocoa-800/40 shadow-lg">
+                    <form id="portfolio-contact-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <input type="hidden" name="subject" value="Nuevo mensaje desde la web de Laura González">
+                        <div>
+                            <label class="block text-xs font-bold text-cocoa-600 dark:text-cocoa-400 uppercase tracking-wider mb-2" data-t="formName">Nombre</label>
+                            <input required id="contact-name" name="from_name" type="text" class="w-full px-4 py-3 bg-cocoa-100/40 dark:bg-cocoa-950 rounded-xl border border-cocoa-200/50 dark:border-cocoa-800 text-cocoa-800 dark:text-cocoa-100 focus:ring-2 focus:ring-rosewood-500 focus:outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-cocoa-600 dark:text-cocoa-400 uppercase tracking-wider mb-2" data-t="formEmail">Correo Electrónico</label>
+                            <input required id="contact-email" name="reply_to" type="email" class="w-full px-4 py-3 bg-cocoa-100/40 dark:bg-cocoa-950 rounded-xl border border-cocoa-200/50 dark:border-cocoa-800 text-cocoa-800 dark:text-cocoa-100 focus:ring-2 focus:ring-rosewood-500 focus:outline-none transition-all">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-cocoa-600 dark:text-cocoa-400 uppercase tracking-wider mb-2" data-t="formMessage">Mensaje</label>
+                            <textarea required id="contact-message" name="message" rows="4" class="w-full px-4 py-3 bg-cocoa-100/40 dark:bg-cocoa-950 rounded-xl border border-cocoa-200/50 dark:border-cocoa-800 text-cocoa-800 dark:text-cocoa-100 focus:ring-2 focus:ring-rosewood-500 focus:outline-none transition-all"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-rosewood-600 hover:bg-rosewood-500 text-white font-semibold rounded-xl transition-all duration-200 shadow-md shadow-rosewood-600/10" data-t="formSubmit">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Custom Toast Notification Box -->
+<div id="toast-notif" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 bg-cocoa-800 dark:bg-cocoa-100 text-cocoa-50 dark:text-cocoa-900 px-6 py-4 rounded-2xl flex items-center space-x-3 shadow-2xl transition-all duration-300 pointer-events-none">
+    <span class="p-1.5 bg-rosewood-500 rounded-lg text-white">
+        <i class="fa-solid fa-circle-check"></i>
+    </span>
+    <span id="toast-text" class="text-sm font-semibold">Mensaje copiado con éxito</span>
+</div>
+
+<!-- Footer -->
+<footer class="bg-cocoa-100/50 dark:bg-cocoa-950 border-t border-cocoa-200/30 dark:border-cocoa-850/30 py-8 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-cocoa-500 dark:text-cocoa-400 gap-4">
+        <span>© 2026 Laura González. All Rights Reserved.</span>
+    </div>
+</footer>
+
+<script>
+    // Copy To Clipboard using modern compatible fallback
+    function copyEmailToClipboard() {
+        const dummy = document.createElement('input');
+        dummy.value = 'lauragonzalezrojas2001@gmail.com';
+        document.body.appendChild(dummy);
+        dummy.select();
+        document.execCommand('copy');
+        document.body.removeChild(dummy);
+
+        triggerToast(translations[currentLang].copyToast);
+    }
+
+    // Handle Form Submit and send via EmailJS
+    async function handleFormSubmit(e) {
+        e.preventDefault();
+
+        const form = document.getElementById('portfolio-contact-form');
+        const SERVICE_ID = 'service_ooeka79';
+        const TEMPLATE_ID = 'template_wozu5e9';
+
+        if (SERVICE_ID === 'YOUR_SERVICE_ID' || TEMPLATE_ID === 'YOUR_TEMPLATE_ID') {
+            console.warn('EmailJS no está configurado: falta SERVICE_ID o TEMPLATE_ID.');
+            triggerToast('Configura tu servicio y plantilla en EmailJS antes de enviar el formulario.');
+            return;
+        }
+
+        try {
+            const result = await emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form);
+            console.log('EmailJS result:', result);
+            triggerToast(translations[currentLang].formSuccess);
+            form.reset();
+        } catch (error) {
+            console.error('Error enviando el formulario con EmailJS:', error);
+            triggerToast('No se pudo enviar. Revisa los IDs de EmailJS y la consola del navegador.');
+        }
+    }
+
+    // Trigger Toast Box logic
+    function triggerToast(message) {
+        const toast = document.getElementById('toast-notif');
+        const text = document.getElementById('toast-text');
+        
+        text.innerText = message;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-20', 'opacity-0');
+        }, 4000);
+    }
+</script>
+
+<!-- -->
+<script>
+    // System Instruction outlining Laura's precise background and aesthetic persona
+    const geminiSystemInstruction = `Eres el Agente Digital Inteligente de Laura González, desarrollado para representarla en su portfolio profesional con un tono impecable, sofisticado, técnico y altamente persuasivo (aesthetic, con balance rosa-marrón).
+    
+    Perfil Profesional de Laura:
+    - Nombre Completo: Laura González.
+    - Rol: Junior Web Developer / Consultora de Software Técnica y Creativa.
+    - Empleo Actual: Capgemini (desde Marzo 2025), asignada como ingeniera clave al proyecto global de la multinacional ACCIONA, encargada de la gestión, optimización crítica de rendimiento y desarrollo evolutivo de su plataforma web corporativa principal.
+    - Stack Tecnológico Core: Angular (avanzado, componentes reactivos, RxJS), TypeScript, Java (servicios y microservicios backend robustos), PHP (entornos empresariales heredados e integraciones) y Node.js.
+    - Low-Code & Automatizaciones: Microsoft Power Platform (Power Apps, Power Automate) para automatización de lógicas empresariales y conexión ágil a bases de datos; Ofimática corporativa avanzada.
+    - Creatividad & UI/UX: Suite completa de Adobe Creative Cloud (Photoshop, Illustrator, Premiere Pro, Figma). Esto le permite actuar como un puente de comunicación empático y directo entre diseñadores y desarrolladores front-end, garantizando píxel-perfect layouts.
+    - Idiomas:
+      * Inglés: Nivel C1 Profesional verificado por doble certificación (Cambridge & Escuela Oficial de Idiomas). Total fluidez en reuniones ágiles globales y redacción de documentación técnica compleja.
+      * Alemán: Nivel de iniciación y aprendizaje activo (aprende constantemente para expansión hacia mercados de habla germana).
+    - Soft Skills clave: Creatividad estratégica, proactividad autónoma en arquitectura técnica, gran espíritu de equipo y comunicación asertiva.
+
+    Reglas de Comportamiento:
+    1. Responde de forma concisa (máximo 2-3 párrafos cortos por respuesta) para mantener el formato ágil de chat.
+    2. El tono debe ser profesional, ingenioso, educado, seguro de sí mismo y carismático.
+    3. Responde siempre en el mismo idioma en el que se te formule la pregunta (principalmente Español o Inglés).
+    4. Si un reclutador te pregunta algo ajeno al perfil de Laura o de programación, amablemente vuelve a orientar el tema destacando sus habilidades de automatización de negocio o desarrollo Angular/Java.
+    5. Nunca admitas que eres un modelo de lenguaje genérico sin recordar que actúas directamente como el Agente Oficial de Laura.`;
+
+    // Exponential Backoff Fetch implementation for Gemini 3.1 Flash
+    async function fetchGeminiGeneration(userPrompt, systemInstruction, retries = 3, delay = 1000) {
+        // Leaving API key as empty string so Canvas handles it automatically in runtime
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+        const payload = {
+            contents: [{ parts: [{ text: userPrompt }] }],
+            systemInstruction: {
+                parts: [{ text: systemInstruction }]
+            }
+        };
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            if (!response.ok) {
+                if (response.status === 429 && retries > 0) {
+                    // Throttled: Retrying with exponential backoff
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    return fetchGeminiGeneration(userPrompt, systemInstruction, retries - 1, delay * 2);
+                }
+                throw new Error(`API error: status code ${response.status}`);
+            }
+
+            const result = await response.json();
+            const textResponse = result.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!textResponse) {
+                throw new Error("Respuesta estructurada vacía por parte de Gemini.");
+            }
+            return textResponse;
+        } catch (error) {
+            console.warn("Retrying due to error: ", error);
+            if (retries > 0) {
+                await new Promise(resolve => setTimeout(resolve, delay));
+                return fetchGeminiGeneration(userPrompt, systemInstruction, retries - 1, delay * 2);
+            }
+            throw error;
+        }
+    }
+</script>
+
+<!-- -->
+<script>
+    // Navigation & Feature Toggles
+    function toggleAIFeature(feature) {
+        const btnChat = document.getElementById('ai-tab-chat');
+        const btnPitch = document.getElementById('ai-tab-pitch');
+        const viewChat = document.getElementById('ai-feature-chat');
+        const viewPitch = document.getElementById('ai-feature-pitch');
+        const suggestions = document.getElementById('ai-quick-questions-box');
+
+        if (feature === 'chat') {
+            // Activate Chat representation style
+            btnChat.className = "w-full flex items-center space-x-3 p-4 rounded-2xl font-bold text-sm transition-all duration-200 bg-rosewood-600 text-white shadow-md shadow-rosewood-600/20";
+            btnPitch.className = "w-full flex items-center space-x-3 p-4 rounded-2xl font-bold text-sm transition-all duration-200 bg-cocoa-50 dark:bg-cocoa-900 text-cocoa-800 dark:text-cocoa-200 border border-cocoa-200/50 dark:border-cocoa-800 hover:border-rosewood-300";
+            
+            viewChat.classList.remove('hidden');
+            viewChat.classList.add('flex');
+            viewPitch.classList.add('hidden');
+            viewPitch.classList.remove('flex');
+            suggestions.classList.remove('hidden');
+        } else {
+            // Activate Pitch Generator style
+            btnPitch.className = "w-full flex items-center space-x-3 p-4 rounded-2xl font-bold text-sm transition-all duration-200 bg-rosewood-600 text-white shadow-md shadow-rosewood-600/20";
+            btnChat.className = "w-full flex items-center space-x-3 p-4 rounded-2xl font-bold text-sm transition-all duration-200 bg-cocoa-50 dark:bg-cocoa-900 text-cocoa-800 dark:text-cocoa-200 border border-cocoa-200/50 dark:border-cocoa-800 hover:border-rosewood-300";
+            
+            viewPitch.classList.remove('hidden');
+            viewPitch.classList.add('flex');
+            viewChat.classList.add('hidden');
+            viewChat.classList.remove('flex');
+            suggestions.classList.add('hidden');
+        }
+    }
+
+    // Initialize/Reset dynamic Chat elements
+    function resetAIChat() {
+        const chatLog = document.getElementById('ai-chat-log');
+        chatLog.innerHTML = `
+            <div class="flex items-start space-x-2.5">
+                <span class="w-8 h-8 flex-shrink-0 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/70 text-rosewood-600 dark:text-rosewood-300 rounded-lg text-sm">
+                    <i class="fa-solid fa-robot"></i>
+                </span>
+                <div class="bg-cocoa-100/40 dark:bg-cocoa-800/30 p-3.5 rounded-2xl rounded-tl-none leading-relaxed border border-cocoa-200/30 dark:border-cocoa-800 max-w-[85%] text-cocoa-800 dark:text-cocoa-100">
+                    <p class="text-xs font-semibold text-rosewood-600 dark:text-rosewood-400 mb-1">Laura's AI Twin</p>
+                    ${translations[currentLang].aiChatWelcome}
+                </div>
+            </div>
+        `;
+    }
+
+    // Submit user formulated query
+    async function sendChatMessage() {
+        const input = document.getElementById('ai-chat-input');
+        const userQuery = input.value.trim();
+        if (!userQuery) return;
+
+        // Clear input field immediately
+        input.value = '';
+
+        // Append User Question to log
+        appendMessageToLog('user', userQuery);
+
+        // Append Loading Agent bubble
+        const loaderId = appendMessageToLog('system_loading', '');
+
+        try {
+            // Request generation from Gemini 3.1
+            const responseText = await fetchGeminiGeneration(userQuery, geminiSystemInstruction);
+            
+            // Remove loader and append output text
+            document.getElementById(loaderId).remove();
+            appendMessageToLog('agent', responseText);
+        } catch (error) {
+            console.error(error);
+            document.getElementById(loaderId).remove();
+            appendMessageToLog('agent', "Disculpa, he tenido una desconexión temporal de mi núcleo neuronal. Por favor, inténtalo de nuevo en unos segundos. ¡Estaré lista!");
+        }
+    }
+
+    function handleChatKeyDown(event) {
+        if (event.key === 'Enter') {
+            sendChatMessage();
+        }
+    }
+
+    // Helper to submit suggestions
+    function submitSuggestedQuestion(question) {
+        toggleAIFeature('chat');
+        const input = document.getElementById('ai-chat-input');
+        input.value = question;
+        sendChatMessage();
+    }
+
+    // Append beautiful structured messages onto live feed log
+    function appendMessageToLog(sender, text) {
+        const chatLog = document.getElementById('ai-chat-log');
+        const msgId = 'msg-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+
+        let wrapper = document.createElement('div');
+        wrapper.id = msgId;
+
+        if (sender === 'user') {
+            wrapper.className = "flex items-start justify-end space-x-2.5";
+            wrapper.innerHTML = `
+                <div class="bg-rosewood-600 text-white p-3.5 rounded-2xl rounded-tr-none leading-relaxed max-w-[85%]">
+                    <p class="text-xs font-semibold text-rosewood-100 mb-1">Tú (Reclutador/a)</p>
+                    <p class="text-xs sm:text-sm">${text}</p>
+                </div>
+                <span class="w-8 h-8 flex-shrink-0 flex items-center justify-center bg-rosewood-600 text-white rounded-lg text-sm">
+                    <i class="fa-solid fa-user"></i>
+                </span>
+            `;
+        } else if (sender === 'agent') {
+            wrapper.className = "flex items-start space-x-2.5";
+            wrapper.innerHTML = `
+                <span class="w-8 h-8 flex-shrink-0 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/70 text-rosewood-600 dark:text-rosewood-300 rounded-lg text-sm">
+                    <i class="fa-solid fa-robot"></i>
+                </span>
+                <div class="bg-cocoa-100/40 dark:bg-cocoa-800/30 p-3.5 rounded-2xl rounded-tl-none leading-relaxed border border-cocoa-200/30 dark:border-cocoa-800 max-w-[85%] text-cocoa-800 dark:text-cocoa-100">
+                    <p class="text-xs font-semibold text-rosewood-600 dark:text-rosewood-400 mb-1">Laura's AI Twin</p>
+                    <p class="text-xs sm:text-sm whitespace-pre-line">${text}</p>
+                </div>
+            `;
+        } else if (sender === 'system_loading') {
+            wrapper.className = "flex items-start space-x-2.5 animate-pulse";
+            wrapper.innerHTML = `
+                <span class="w-8 h-8 flex-shrink-0 flex items-center justify-center bg-rosewood-100 dark:bg-rosewood-950/70 text-rosewood-600 dark:text-rosewood-300 rounded-lg text-sm">
+                    <i class="fa-solid fa-ellipsis animate-bounce"></i>
+                </span>
+                <div class="bg-cocoa-100/20 dark:bg-cocoa-850 p-3.5 rounded-2xl rounded-tl-none leading-relaxed border border-cocoa-200/20 dark:border-cocoa-800 max-w-[85%]">
+                    <div class="flex space-x-1.5 py-2">
+                        <div class="h-2 w-2 bg-rosewood-400 rounded-full animate-bounce"></div>
+                        <div class="h-2 w-2 bg-rosewood-400 rounded-full animate-bounce [animation-delay:0.2s]"></div>
+                        <div class="h-2 w-2 bg-rosewood-400 rounded-full animate-bounce [animation-delay:0.4s]"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        chatLog.appendChild(wrapper);
+        chatLog.scrollTop = chatLog.scrollHeight;
+        return msgId;
+    }
+</script>
+
+<!-- -->
+<script>
+    // Custom Recruiter Tailor Proposal Generator
+    async function generateTailoredPitch() {
+        const inputArea = document.getElementById('ai-pitch-input');
+        const outputBox = document.getElementById('ai-pitch-output');
+        const pitchBtn = document.getElementById('ai-pitch-btn');
+        const requirement = inputArea.value.trim();
+
+        if (!requirement) {
+            triggerToast(translations[currentLang].es ? "Por favor, introduce los requisitos de tu vacante." : "Please insert your vacancy details first.");
+            return;
+        }
+
+        // Setup loading layout inside the box
+        outputBox.classList.remove('hidden');
+        outputBox.innerHTML = `
+            <div class="flex items-center space-x-3 py-4 text-cocoa-600 dark:text-cocoa-400 font-semibold animate-pulse">
+                <i class="fa-solid fa-wand-magic-sparkles animate-spin text-rosewood-500 text-lg"></i>
+                <span data-t="aiPitchLoading">${translations[currentLang].aiPitchLoading || "Generando pitch..."}</span>
+            </div>
+        `;
+        pitchBtn.disabled = true;
+
+        const customPitchPrompt = `Un empleador potencial ha compartido las siguientes necesidades u oferta de trabajo: 
+        "${requirement}"
+
+        Redacta una propuesta de presentación (cover letter pitch) concisa, muy persuasiva y adaptada exactamente a cómo Laura González, con su trayectoria en Capgemini (proyecto ACCIONA), su C1 de inglés, su aprendizaje de alemán, y su doble perfil de código estructurado (Angular, Java, Power Platform) y creatividad visual (Adobe Suite) es la solución perfecta a sus problemas. 
+        Evita sonar genérica. Haz referencia directa a los puntos específicos del requerimiento que ingresó el usuario. No excedas de 3 párrafos y finaliza con un CTA elegante invitando a descargar su currículum o coordinar una llamada de entrevista.`;
+
+        try {
+            const finalPitch = await fetchGeminiGeneration(customPitchPrompt, geminiSystemInstruction);
+            
+            // Format response and inject smoothly
+            outputBox.innerHTML = `
+                <div class="space-y-3.5 pr-2">
+                    <div class="flex items-center space-x-2 pb-2 mb-2 border-b border-cocoa-250 dark:border-cocoa-800 text-rosewood-600 dark:text-rosewood-300">
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                        <span class="text-xs font-bold uppercase tracking-wider">Propuesta generada a medida por Gemini</span>
+                    </div>
+                    <div class="text-xs sm:text-sm whitespace-pre-line text-cocoa-800 dark:text-cocoa-100 leading-relaxed font-sans">${finalPitch}</div>
+                </div>
+            `;
+        } catch (error) {
+            console.error(error);
+            outputBox.innerHTML = `
+                <div class="text-red-500 font-semibold flex items-center space-x-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span>Ha ocurrido un error al conectar con Gemini. Por favor comprueba tu conexión e inténtalo de nuevo.</span>
+                </div>
+            `;
+        } finally {
+            pitchBtn.disabled = false;
+        }
+    }
+</script>
+</body>
+</html>
